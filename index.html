@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dmitrii Rogoza – Professional Web Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                    colors: {
+                        dark: '#1a1a2e',
+                        darker: '#12121e',
+                        violet: '#7c3aed',
+                        violetHover: '#6d28d9',
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #12121e 0%, #1e1e35 55%, #2a1f40 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* subtle animated grain overlay */
+        .hero-section {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #221535 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* glowing divider line on the left of logo */
+        .logo-line {
+            width: 3px;
+            height: 28px;
+            background: linear-gradient(to bottom, #7c3aed, transparent);
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        /* pulsing CTA button */
+        .btn-cta {
+            background: linear-gradient(90deg, #7c3aed, #9f5af5);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(124, 58, 237, 0.6);
+        }
+
+        /* nav link underline animation */
+        .nav-link {
+            position: relative;
+            transition: color 0.2s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0;
+            height: 2px;
+            background: #7c3aed;
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        /* person image glow effect */
+        .person-glow {
+            filter: drop-shadow(0 0 40px rgba(124, 58, 237, 0.3));
+        }
+
+        /* social icon hover */
+        .social-icon {
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .social-icon:hover {
+            color: #fff;
+            transform: scale(1.2);
+        }
+
+        /* floating dot decoration */
+        .dot {
+            border-radius: 50%;
+            background: rgba(124, 58, 237, 0.25);
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body class="bg-darker text-white">
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero-section min-h-screen flex flex-col">
+
+        <!-- Decor dots -->
+        <span class="dot w-64 h-64 top-[-4rem] left-[-4rem]"></span>
+        <span class="dot w-40 h-40 bottom-10 left-20 opacity-40"></span>
+
+        <!-- ── NAVBAR ── -->
+        <nav class="relative z-20 flex items-center justify-between px-8 md:px-14 py-5">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-0 text-white font-bold text-lg tracking-wide">
+                <span class="logo-line"></span>
+                <span class="text-gray-400 font-semibold text-sm">SiteLogo</span>
+            </div>
+
+            <!-- Menu (hidden on mobile) -->
+            <ul class="hidden md:flex items-center gap-8 text-sm text-gray-400 font-medium">
+                <li><a href="#" class="nav-link text-white">Home</a></li>
+                <li><a href="#" class="nav-link">Features</a></li>
+                <li><a href="#" class="nav-link">Pricing</a></li>
+                <li><a href="#" class="nav-link">Gallery</a></li>
+                <li><a href="#" class="nav-link">Blog</a></li>
+                <li><a href="#" class="nav-link">Contact</a></li>
+            </ul>
+
+            <!-- Right side: socials + Contact button -->
+            <div class="flex items-center gap-5">
+                <!-- Social icons -->
+                <div class="hidden md:flex items-center gap-4 text-gray-400 text-sm">
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <!-- Contact button -->
+                <a href="#" class="hidden md:inline-block border border-violet text-violet text-xs font-semibold px-5 py-2 rounded-full
+                  hover:bg-violet hover:text-white transition-all duration-250">
+                    Contact
+                </a>
+                <!-- Mobile hamburger -->
+                <button id="menuToggle" class="md:hidden text-gray-400 text-xl transition-transform duration-300">
+                    <i id="menuIcon" class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ── MOBILE MENU ── -->
+        <div id="mobileMenu"
+            class="md:hidden overflow-hidden max-h-0 transition-all duration-500 ease-in-out z-30 relative"
+            style="background: rgba(15,15,26,0.97); backdrop-filter: blur(12px);">
+            <ul
+                class="flex flex-col items-center gap-0 px-8 py-4 text-sm text-gray-400 font-medium border-t border-white/5 text-center">
+                <li class="w-full">
+                    <a href="#"
+                        class="mobile-nav-link flex items-center justify-center gap-3 py-3 text-white border-b border-white/5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-violet inline-block"></span> Home
+                    </a>
+                </li>
+                <li class="w-full">
+                    <a href="#"
+                        class="mobile-nav-link flex items-center justify-center gap-3 py-3 border-b border-white/5 hover:text-white transition-colors">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-600 inline-block"></span> Features
+                    </a>
+                </li>
+                <li class="w-full">
+                    <a href="#"
+                        class="mobile-nav-link flex items-center justify-center gap-3 py-3 border-b border-white/5 hover:text-white transition-colors">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-600 inline-block"></span> Pricing
+                    </a>
+                </li>
+                <li class="w-full">
+                    <a href="#"
+                        class="mobile-nav-link flex items-center justify-center gap-3 py-3 border-b border-white/5 hover:text-white transition-colors">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-600 inline-block"></span> Gallery
+                    </a>
+                </li>
+                <li class="w-full">
+                    <a href="#"
+                        class="mobile-nav-link flex items-center justify-center gap-3 py-3 border-b border-white/5 hover:text-white transition-colors">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-600 inline-block"></span> Blog
+                    </a>
+                </li>
+                <li class="w-full">
+                    <a href="#"
+                        class="mobile-nav-link flex items-center justify-center gap-3 py-3 hover:text-white transition-colors">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gray-600 inline-block"></span> Contact
+                    </a>
+                </li>
+            </ul>
+            <!-- Social icons row -->
+            <div class="flex items-center justify-center gap-5 px-8 pb-5 text-gray-500 text-base">
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <!-- ── HERO CONTENT ── -->
+        <div class="relative z-10 flex flex-1 items-center">
+            <div
+                class="w-full max-w-7xl mx-auto px-8 md:px-14 flex flex-col md:flex-row items-center justify-between gap-10">
+
+                <!-- Left: Text -->
+                <div class="flex-1 max-w-xl order-2 md:order-1">
+                    <!-- Eyebrow badge -->
+                    <span
+                        class="inline-flex items-center gap-2 text-xs text-violet font-semibold tracking-widest uppercase mb-5">
+                        <span class="w-6 h-px bg-violet inline-block"></span>
+                        Web Designer &amp; Branding Expert
+                    </span>
+
+                    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight text-white mb-2">
+                        Dmitrii Rogoza
+                    </h1>
+                    <h2 class="text-3xl md:text-4xl font-bold leading-tight text-white mb-6">
+                        Professional <span class="text-violet">Web Design</span>
+                    </h2>
+
+                    <p class="text-gray-400 text-sm md:text-base leading-relaxed mb-8 max-w-md">
+                        Hi! My name is Dmitrii Rogoza and I'm an expert at web design and branding.
+                        I can help you make your website more attractive.
+                    </p>
+
+                    <a href="#" class="btn-cta inline-block text-white text-sm font-bold uppercase tracking-widest
+                             px-8 py-3 rounded-full">
+                        Let's Do It
+                    </a>
+                </div>
+
+                <!-- Right: Person image -->
+                <div
+                    class="flex-1 flex justify-center items-center self-center md:justify-end md:items-end md:self-end max-w-md md:max-w-lg relative order-1 md:order-2">
+                    <img src="images/person-icon.png" alt="Dmitrii Rogoza – Professional Web Designer"
+                        class="w-[300px] md:w-[380px] h-auto object-contain object-bottom" />
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Bottom subtle line ── -->
+        <div class="relative z-10 px-8 md:px-14 pb-8 flex items-center gap-6 text-xs text-gray-600">
+            <span class="w-8 h-px bg-gray-700"></span>
+            <span>Scroll down to explore</span>
+            <i class="fas fa-arrow-down animate-bounce text-violet text-xs"></i>
+        </div>
+
+    </section>
+
+</body>
+
+<script>
+    const toggleBtn = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let isOpen = false;
+
+    toggleBtn.addEventListener('click', () => {
+        isOpen = !isOpen;
+        if (isOpen) {
+            mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+            menuIcon.classList.replace('fa-bars', 'fa-xmark');
+            toggleBtn.style.color = '#7c3aed';
+        } else {
+            mobileMenu.style.maxHeight = '0';
+            menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            toggleBtn.style.color = '';
+        }
+    });
+</script>
+
+</html>
